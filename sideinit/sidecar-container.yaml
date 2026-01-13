@@ -1,0 +1,23 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: sideinit
+  labels:
+    app: sideinit
+spec:
+  containers:
+  - name: main-container
+    image: busybox:latest
+    command: ['sh', '-c', 'echo "Main container started" >> /var/log/app.log; sleep 30']
+    volumeMounts:
+    - name: app-log
+      mountPath: /var/log
+  - name: sidecar-container
+    image: busybox:latest
+    command: ['sh', '-c', 'tail -f /var/log/app.log']
+    volumeMounts:
+    - name: app-log
+      mountPath: /var/log
+  volumes:
+  - name: app-log
+    emptyDir: {}

@@ -1,0 +1,16 @@
+kind: DevOpsBatch
+apiVersion: trainwithshubham.com/v1
+metadata:
+  name: devopsbatch-sagar
+spec:
+  batchName: "DevOps Batch 1"
+  duration: "6 months"
+  technologies:
+    - Docker
+    - Kubernetes
+    - Jenkins
+    - GitLab CI/CD
+  mentor: "Shubham"
+  mode: "online"
+  platform: "Zoom"
+  schedule: "weekdays"

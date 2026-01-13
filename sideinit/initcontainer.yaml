@@ -1,0 +1,15 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: initpod
+  labels:
+    app: initpod
+spec:
+  initContainers:
+  - name: init-container
+    image: busybox:latest
+    command: ['sh', '-c', 'echo Initializing...; sleep 5; echo Initialization complete.']
+  containers:
+  - name: main-container
+    image: busybox:latest
+    command: ['sh', '-c', 'echo Main container started; sleep 10']

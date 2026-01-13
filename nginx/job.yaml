@@ -1,0 +1,28 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: batch-job
+  namespace: nginx
+spec:
+  parallelism: 2
+  completions: 1
+  template:
+    metadata:
+      name: batch-pod-from-job
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: batch-container
+          image: busybox:latest
+          command: ["echo", "Hello from the Kubernetes Job!"]
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+      restartPolicy: Never

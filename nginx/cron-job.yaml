@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: minute-backup
+  namespace: nginx
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: minute-backup
+        spec:
+          containers:
+            - name: minute-backup-container
+              image: busybox:latest
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  date
+                  echo "Performing minute backup..."
+                  TS=$(date +%Y-%m-%d_%H-%M-%S)
+                  mkdir -p /backup/$TS
+                  echo "Backup data" > /backup/$TS/data.txt
+                  mkdir -p /data-to-backup
+                  echo "Sample data file" > /data-to-backup/sample.txt
+                  cp -r /data-to-backup/* /backup/$TS/
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backup
+              resources:
+                limits:
+                  memory: "256Mi"
+                  cpu: "500m"
+                requests:
+                  memory: "128Mi"
+                  cpu: "250m"
+          volumes:
+            - name: backup-volume
+              hostPath:
+                path: /backups
+                type: DirectoryOrCreate
+          restartPolicy: Never
